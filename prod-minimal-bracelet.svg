@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#C6A76A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#EFECE5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#EFECE5"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="944" stroke="#C6A76A" stroke-opacity="0.3" stroke-width="1"/>
+    <ellipse cx="400" cy="450" rx="145" ry="95" transform="rotate(-18 400 450)" stroke="#C6A76A" stroke-width="5" fill="none"/>
+  <ellipse cx="400" cy="450" rx="128" ry="80" transform="rotate(-18 400 450)" stroke="#C6A76A" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
+  <circle cx="488" cy="382" r="10" fill="#C6A76A"/>
+  <text x="400" y="855" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="4" fill="#171717">MINIMAL GOLD BRACELET</text>
+  <text x="400" y="898" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="3" fill="#C6A76A">PRODUCT PHOTO • 4:5</text>
+</svg>

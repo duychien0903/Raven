@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#C6A76A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2EFE9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#F2EFE9"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="944" stroke="#C6A76A" stroke-opacity="0.3" stroke-width="1"/>
+    <circle cx="342" cy="380" r="16" stroke="#C6A76A" stroke-width="2.5"/>
+  <path d="M 342 396 L 342 465" stroke="#C6A76A" stroke-width="2"/>
+  <polygon points="342,465 366,510 342,555 318,510" stroke="#C6A76A" stroke-width="2.5" fill="#C6A76A" fill-opacity="0.14"/>
+  <circle cx="458" cy="380" r="16" stroke="#C6A76A" stroke-width="2.5"/>
+  <path d="M 458 396 L 458 465" stroke="#C6A76A" stroke-width="2"/>
+  <polygon points="458,465 482,510 458,555 434,510" stroke="#C6A76A" stroke-width="2.5" fill="#C6A76A" fill-opacity="0.14"/>
+  <text x="400" y="855" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="4" fill="#171717">CRYSTAL DROP</text>
+  <text x="400" y="898" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="3" fill="#C6A76A">PRODUCT PHOTO • 4:5</text>
+</svg>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXORA JEWELRY — Elegance is a form of art</title>
+  <meta name="description" content="LUXORA JEWELRY — Thương hiệu trang sức cao cấp mang phong cách tối giản, thanh lịch và vượt thời gian. Khám phá nhẫn, dây chuyền, bông tai và vòng tay tinh tế.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/luxora-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Thông tin ưu đãi">
+    <div class="container announcement-bar__inner">
+      <p>Miễn phí giao hàng toàn quốc cho đơn từ 3.000.000₫ &bull; Hộp quà tặng LUXORA sang trọng &bull; Hỗ trợ tư vấn chọn size 1-1</p>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="LUXORA Jewelry Trang chủ">
+        <img src="assets/icons/luxora-mark.svg" alt="" width="28" height="28" aria-hidden="true">
+        <span class="brand-logo__text">
+          <span class="brand-logo__name">LUXORA</span>
+          <span class="brand-logo__sub">FINE JEWELRY</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link">Trang chủ</a></li>
+          <li><a href="#collection" class="nav-link">Bộ sưu tập</a></li>
+          <li><a href="#collection" class="nav-link" data-nav-category="rings">Nhẫn</a></li>
+          <li><a href="#collection" class="nav-link" data-nav-category="necklaces">Dây chuyền</a></li>
+          <li><a href="#collection" class="nav-link" data-nav-category="earrings">Bông tai</a></li>
+          <li><a href="#about" class="nav-link">Về chúng tôi</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="Tìm kiếm sản phẩm" aria-controls="search-modal" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="open-account-btn" aria-label="Tài khoản thành viên" aria-controls="account-modal" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn icon-btn--badged" id="open-wishlist-btn" aria-label="Danh sách yêu thích" aria-controls="wishlist-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn icon-btn--badged" id="open-cart-btn" aria-label="Giỏ hàng" aria-controls="cart-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-controls="mobile-drawer" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menu di động">
+    <div class="mobile-drawer__backdrop" data-close-mobile></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <span class="brand-logo__name">LUXORA</span>
+        <button type="button" class="close-btn" data-close-mobile aria-label="Đóng menu">&times;</button>
+      </div>
+      <nav aria-label="Điều hướng di động">
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link" data-close-mobile>Trang chủ</a></li>
+          <li><a href="#collection" class="mobile-nav-link" data-close-mobile>Bộ sưu tập</a></li>
+          <li><a href="#collection" class="mobile-nav-link" data-nav-category="rings" data-close-mobile>Nhẫn — Rings</a></li>
+          <li><a href="#collection" class="mobile-nav-link" data-nav-category="necklaces" data-close-mobile>Dây chuyền — Necklaces</a></li>
+          <li><a href="#collection" class="mobile-nav-link" data-nav-category="earrings" data-close-mobile>Bông tai — Earrings</a></li>
+          <li><a href="#collection" class="mobile-nav-link" data-nav-category="bracelets" data-close-mobile>Vòng tay — Bracelets</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-close-mobile>Về chúng tôi</a></li>
+          <li><a href="#gifting" class="mobile-nav-link" data-close-mobile>Quà tặng</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <p class="mobile-slogan">“Elegance is a form of art.”</p>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content hero-animate">
+          <span class="eyebrow">THE ART OF FINE JEWELRY</span>
+          <h1 class="hero__title">Vẻ đẹp vượt qua mọi thời gian.</h1>
+          <p class="hero__desc">Mỗi món trang sức là một dấu ấn riêng, được tạo nên để tôn vinh vẻ đẹp và phong cách của bạn.</p>
+          <div class="hero__actions">
+            <a href="#collection" class="btn btn--gold">Khám phá bộ sưu tập</a>
+            <a href="#about" class="btn btn--outline-light">Tìm hiểu thương hiệu</a>
+          </div>
+          <ul class="hero__trust" aria-label="Cam kết trải nghiệm">
+            <li>
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span>Thiết kế tinh xảo</span>
+            </li>
+            <li>
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span>Hộp quà cao cấp</span>
+            </li>
+            <li>
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span>Đổi size linh hoạt</span>
+            </li>
+            <li>
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span>Tư vấn phong cách 1-1</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__media hero-animate hero-animate--delay">
+          <figure class="editorial-frame editorial-frame--dark">
+            <img src="assets/images/hero-jewelry.svg" alt="Nhẫn kim cương cao cấp LUXORA trong không gian studio tối giản" width="800" height="1000">
+            <figcaption class="editorial-caption">
+              <span>Signature Solitaire</span>
+              <span>LUXORA Atelier</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BRAND INTRODUCTION -->
+    <section class="section section--ivory brand-intro" id="about">
+      <div class="container brand-intro__grid">
+        <div class="brand-intro__media reveal">
+          <figure class="editorial-frame">
+            <img src="assets/images/brand-story.svg" alt="Nghệ thuật chế tác trang sức tối giản tại LUXORA" width="800" height="1000" loading="lazy">
+          </figure>
+        </div>
+        <div class="brand-intro__content reveal">
+          <span class="eyebrow eyebrow--dark">LUXORA JEWELRY &bull; EST. ATELIER</span>
+          <h2 class="section-title">Không chỉ là trang sức. Đó là phong cách của bạn.</h2>
+          <p class="lead-text">LUXORA mang đến những thiết kế trang sức tinh tế, kết hợp vẻ đẹp vượt thời gian với phong cách hiện đại.</p>
+          <p class="body-text">Mỗi đường nét được tiết chế vừa đủ để tôn vinh khí chất riêng của người sở hữu—từ ánh sáng thuần khiết trong từng buổi tiệc tối đến điểm nhấn thanh lịch nơi công sở thường nhật.</p>
+          <div class="brand-pillars">
+            <div class="pillar-item">
+              <strong>01. Đường nét tinh giản</strong>
+              <span>Cân bằng tỷ lệ hiện đại, dễ phối trong mọi trang phục.</span>
+            </div>
+            <div class="pillar-item">
+              <strong>02. Trải nghiệm chỉn chu</strong>
+              <span>Từ tư vấn chọn kích thước đến nghi thức mở hộp sang trọng.</span>
+            </div>
+          </div>
+          <a href="#categories" class="text-link">Khám phá các dòng thiết kế &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORY SECTION -->
+    <section class="section section--white categories" id="categories">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">CURATED CATEGORIES</span>
+          <h2 class="section-title">Khám phá thế giới trang sức.</h2>
+          <p class="section-subtitle">Chọn dòng trang sức phù hợp với phong cách hoặc dịp đặc biệt của bạn.</p>
+        </header>
+
+        <div class="category-grid">
+          <article class="category-card reveal">
+            <div class="category-card__media">
+              <img src="assets/images/cat-rings.svg" alt="Danh mục Nhẫn cao cấp LUXORA" width="800" height="1000" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <h3>Nhẫn — Rings</h3>
+              <p>Tôn vinh từng cử chỉ với đường nét tối giản và điểm nhấn thanh lịch.</p>
+              <a href="#collection" class="category-card__cta" data-category-trigger="rings">Khám phá &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal">
+            <div class="category-card__media">
+              <img src="assets/images/cat-necklaces.svg" alt="Danh mục Dây chuyền LUXORA" width="800" height="1000" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <h3>Dây chuyền — Necklaces</h3>
+              <p>Điểm chạm tinh tế nơi xương quai xanh, hoàn thiện vẻ ngoài sang trọng.</p>
+              <a href="#collection" class="category-card__cta" data-category-trigger="necklaces">Khám phá &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal">
+            <div class="category-card__media">
+              <img src="assets/images/cat-earrings.svg" alt="Danh mục Bông tai LUXORA" width="800" height="1000" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <h3>Bông tai — Earrings</h3>
+              <p>Ánh sáng dịu nhẹ tôn lên đường nét gương mặt ở mọi góc nhìn.</p>
+              <a href="#collection" class="category-card__cta" data-category-trigger="earrings">Khám phá &rarr;</a>
+            </div>
+          </article>
+
+          <article class="category-card reveal">
+            <div class="category-card__media">
+              <img src="assets/images/cat-bracelets.svg" alt="Danh mục Vòng tay LUXORA" width="800" height="1000" loading="lazy">
+            </div>
+            <div class="category-card__body">
+              <h3>Vòng tay — Bracelets</h3>
+              <p>Mảnh mai, hiện đại và dễ dàng kết hợp cùng đồng hồ hay nhẫn.</p>
+              <a href="#collection" class="category-card__cta" data-category-trigger="bracelets">Khám phá &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED COLLECTION -->
+    <section class="section section--ivory collection" id="collection">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">FEATURED COLLECTION</span>
+          <h2 class="section-title">Những thiết kế được yêu thích.</h2>
+          <p class="section-subtitle">Giá hiển thị là dữ liệu demo phục vụ minh họa giao diện. Nhấn vào sản phẩm để xem nhanh hoặc thêm trực tiếp vào giỏ.</p>
+        </header>
+
+        <!-- Filter, Search & Sort Controls -->
+        <div class="catalog-toolbar reveal" role="region" aria-label="Bộ lọc và sắp xếp sản phẩm">
+          <div class="filter-tabs" role="tablist" aria-label="Lọc theo danh mục">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-filter="rings" role="tab" aria-selected="false">Nhẫn</button>
+            <button type="button" class="filter-tab" data-filter="necklaces" role="tab" aria-selected="false">Dây chuyền</button>
+            <button type="button" class="filter-tab" data-filter="earrings" role="tab" aria-selected="false">Bông tai</button>
+            <button type="button" class="filter-tab" data-filter="bracelets" role="tab" aria-selected="false">Vòng tay</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-inline">
+              <span class="sr-only">Tìm kiếm sản phẩm</span>
+              <input type="search" id="inline-search-input" placeholder="Tìm theo tên sản phẩm..." autocomplete="off">
+            </label>
+
+            <label class="sort-select">
+              <span class="sr-only">Sắp xếp theo giá</span>
+              <select id="sort-select" aria-label="Sắp xếp sản phẩm">
+                <option value="featured">Sắp xếp: Nổi bật</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Rendered dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SPECIAL COLLECTION -->
+    <section class="section section--dark special-collection" id="golden-collection">
+      <div class="container special-collection__grid">
+        <div class="special-collection__content reveal">
+          <span class="eyebrow">THE GOLDEN COLLECTION</span>
+          <h2 class="section-title section-title--light">Ánh vàng của sự tinh tế.</h2>
+          <p class="special-collection__desc">Bộ sưu tập dành cho những người yêu thích vẻ đẹp thanh lịch và khác biệt. Từng thiết kế tôn lên sắc vàng champagne ấm áp dưới ánh đèn studio.</p>
+          <ul class="special-highlights">
+            <li>Phiên bản tuyển chọn theo tinh thần tối giản đương đại</li>
+            <li>Dễ dàng phối hợp giữa trang phục dự tiệc và thường ngày</li>
+          </ul>
+          <a href="#collection" class="btn btn--gold" id="golden-cta-btn">Khám phá bộ sưu tập</a>
+        </div>
+
+        <div class="special-collection__media reveal">
+          <figure class="editorial-frame editorial-frame--dark">
+            <img src="assets/images/special-golden.svg" alt="Bộ sưu tập The Golden Collection LUXORA" width="800" height="1000" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE LUXORA -->
+    <section class="section section--white why-luxora" id="why-luxora">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">THE LUXORA PROMISE</span>
+          <h2 class="section-title">Giá trị tạo nên sự khác biệt.</h2>
+          <p class="section-subtitle">Mỗi chi tiết trong hành trình trải nghiệm cùng LUXORA đều được chăm chút tỉ mỉ.</p>
+        </header>
+
+        <div class="benefits-grid">
+          <article class="benefit-card reveal">
+            <div class="benefit-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L19 9L12 22L5 9L12 2Z"></path>
+                <path d="M5 9H19"></path>
+              </svg>
+            </div>
+            <h3>Thiết kế tinh tế</h3>
+            <p>Phom dáng thanh thoát, cân đối tỷ lệ để tôn vinh nét đẹp tự nhiên và phong thái riêng của người đeo.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <h3>Chất liệu được tuyển chọn</h3>
+            <p>Chú trọng bề mặt hoàn thiện mịn sắc sảo và độ bền màu hài hòa cho vẻ đẹp bền bỉ theo thời gian.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="8" width="18" height="13" rx="2"></rect>
+                <path d="M12 8v13M3 12h18"></path>
+                <path d="M12 8c-2-3-6-2-4 0h4zm0 0c2-3 6-2 4 0h-4z"></path>
+              </svg>
+            </div>
+            <h3>Đóng gói quà tặng sang trọng</h3>
+            <p>Hộp cứng bọc nhung cùng thiệp lời chúc chỉn chu, sẵn sàng trao gửi trong những khoảnh khắc ý nghĩa.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Dịch vụ chăm sóc khách hàng</h3>
+            <p>Đội ngũ tư vấn tận tâm hỗ trợ chọn kiểu dáng, kích thước và giải đáp nhanh chóng trước và sau mua.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GIFT SECTION -->
+    <section class="section section--ivory gifting" id="gifting">
+      <div class="container gifting__grid">
+        <div class="gifting__content reveal">
+          <span class="eyebrow eyebrow--dark">LUXORA GIFT CONCIERGE</span>
+          <h2 class="section-title">Món quà mang theo ý nghĩa.</h2>
+          <p class="body-text">Chọn dịp đặc biệt để xem gợi ý thiết kế phù hợp dành tặng người thương, bạn bè hoặc chính bản thân bạn.</p>
+
+          <div class="occasion-pills" role="group" aria-label="Chọn dịp tặng quà">
+            <button type="button" class="occasion-pill is-active" data-occasion="birthday">Sinh nhật</button>
+            <button type="button" class="occasion-pill" data-occasion="anniversary">Kỷ niệm</button>
+            <button type="button" class="occasion-pill" data-occasion="valentine">Lễ tình nhân</button>
+            <button type="button" class="occasion-pill" data-occasion="special">Quà tặng đặc biệt</button>
+          </div>
+
+          <div class="gift-suggestion-box" id="gift-suggestion-box" aria-live="polite">
+            <span class="gift-suggestion-box__label">Gợi ý phù hợp cho dịp Sinh nhật:</span>
+            <p class="gift-suggestion-box__text">Pearl Elegance Necklace hoặc Minimal Gold Bracelet — thanh lịch, dễ đeo hằng ngày và vừa vặn nhiều phong cách.</p>
+          </div>
+
+          <a href="#collection" class="btn btn--dark" id="gift-cta-btn">Chọn món quà hoàn hảo</a>
+        </div>
+
+        <div class="gifting__media reveal">
+          <figure class="editorial-frame">
+            <img src="assets/images/gift-box.svg" alt="Hộp quà trang sức cao cấp LUXORA kèm nhẫn và dây chuyền" width="800" height="1000" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CUSTOMER REVIEWS -->
+    <section class="section section--white reviews" id="reviews">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">CLIENT STORIES &bull; DỮ LIỆU MINH HỌA</span>
+          <h2 class="section-title">Những cảm nhận từ khách hàng.</h2>
+          <p class="section-subtitle">Các đánh giá dưới đây là nội dung mẫu minh họa cho giao diện trưng bày sản phẩm.</p>
+        </header>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-card__stars" aria-label="Đánh giá 5 trên 5 sao">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__quote">“Thiết kế mảnh nhưng bắt sáng rất đẹp. Hộp quà đóng gói tinh tế nên mình tặng sinh nhật bạn gái rất ưng ý.”</p>
+            <div class="review-card__author">
+              <img src="assets/images/avatar-1.svg" alt="Ảnh đại diện Minh Anh (Mẫu)" width="48" height="48" loading="lazy">
+              <div>
+                <strong>Minh Anh (Mẫu)</strong>
+                <button type="button" class="review-product-link" data-quickview-id="golden-eternity-ring">Đã chọn: Golden Eternity Ring</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__stars" aria-label="Đánh giá 5 trên 5 sao">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__quote">“Mặt dây chuyền ngọc trai rất nhẹ và thanh lịch, phối với áo sơ mi đi làm hay đầm tối giản đều nổi bật.”</p>
+            <div class="review-card__author">
+              <img src="assets/images/avatar-2.svg" alt="Ảnh đại diện Quốc Huy (Mẫu)" width="48" height="48" loading="lazy">
+              <div>
+                <strong>Quốc Huy (Mẫu)</strong>
+                <button type="button" class="review-product-link" data-quickview-id="pearl-elegance-necklace">Đã chọn: Pearl Elegance Necklace</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__stars" aria-label="Đánh giá 5 trên 5 sao">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-card__quote">“Giao diện đặt chọn nhanh gọn, nhân viên tư vấn size kỹ nên khi nhận vòng tay vừa vặn ngay lần đầu.”</p>
+            <div class="review-card__author">
+              <img src="assets/images/avatar-3.svg" alt="Ảnh đại diện Thảo Linh (Mẫu)" width="48" height="48" loading="lazy">
+              <div>
+                <strong>Thảo Linh (Mẫu)</strong>
+                <button type="button" class="review-product-link" data-quickview-id="minimal-gold-bracelet">Đã chọn: Minimal Gold Bracelet</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. NEWSLETTER -->
+    <section class="section section--ivory newsletter" id="newsletter">
+      <div class="container newsletter__box reveal">
+        <span class="eyebrow eyebrow--dark">PRIVATE INVITATION</span>
+        <h2 class="section-title">Đăng ký để khám phá những điều đặc biệt.</h2>
+        <p class="newsletter__desc">Nhận thông tin về bộ sưu tập mới, xu hướng trang sức và các chương trình ưu đãi.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Địa chỉ email của bạn</label>
+          <input type="email" id="newsletter-email" name="email" placeholder="Nhập địa chỉ email của bạn..." required autocomplete="email">
+          <button type="submit" class="btn btn--gold">Đăng ký</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-col--brand">
+        <a href="#hero" class="brand-logo brand-logo--footer">
+          <span class="brand-logo__name">LUXORA</span>
+          <span class="brand-logo__sub">JEWELRY</span>
+        </a>
+        <p class="footer-slogan">“Elegance is a form of art.”</p>
+        <p class="footer-desc">Thương hiệu trang sức cao cấp theo đuổi vẻ đẹp tối giản, sang trọng và tinh tế trong từng đường nét.</p>
+        <div class="social-links" aria-label="Mạng xã hội">
+          <a href="#newsletter" aria-label="Instagram LUXORA (Demo)" data-policy-trigger="social">Instagram</a>
+          <a href="#newsletter" aria-label="Facebook LUXORA (Demo)" data-policy-trigger="social">Facebook</a>
+          <a href="#newsletter" aria-label="Pinterest LUXORA (Demo)" data-policy-trigger="social">Pinterest</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Danh mục sản phẩm</h4>
+        <ul class="footer-links">
+          <li><a href="#collection" data-category-trigger="rings">Nhẫn — Rings</a></li>
+          <li><a href="#collection" data-category-trigger="necklaces">Dây chuyền — Necklaces</a></li>
+          <li><a href="#collection" data-category-trigger="earrings">Bông tai — Earrings</a></li>
+          <li><a href="#collection" data-category-trigger="bracelets">Vòng tay — Bracelets</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Chính sách &amp; Hỗ trợ</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-policy-trigger="shipping">Chính sách giao hàng</button></li>
+          <li><button type="button" class="footer-link-btn" data-policy-trigger="returns">Chính sách đổi trả</button></li>
+          <li><button type="button" class="footer-link-btn" data-policy-trigger="privacy">Chính sách bảo mật</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Liên hệ (Thông tin mẫu)</h4>
+        <ul class="footer-contact">
+          <li>Showroom mẫu: 128 Đồng Khởi, Quận 1, TP. HCM</li>
+          <li>Email mẫu: concierge@luxora-jewelry.demo</li>
+          <li>Hotline mẫu: 1900 0000 (09:00 – 21:00)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom__inner">
+        <p>&copy; 2026 LUXORA JEWELRY. Dự án giao diện minh họa thương mại điện tử cao cấp.</p>
+        <p>Demo Frontend &bull; Không thực hiện thanh toán thật</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-drawer-title" role="dialog" aria-modal="true">
+    <div class="drawer__backdrop" data-close-drawer="cart-drawer"></div>
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h2 id="cart-drawer-title">Giỏ hàng của bạn</h2>
+        <button type="button" class="close-btn" data-close-drawer="cart-drawer" aria-label="Đóng giỏ hàng">&times;</button>
+      </div>
+
+      <div class="shipping-progress" id="shipping-progress">
+        <p id="shipping-progress-text">Thêm 3.000.000₫ để nhận miễn phí giao hàng demo.</p>
+        <div class="progress-track"><div class="progress-fill" id="shipping-progress-fill"></div></div>
+      </div>
+
+      <div class="drawer__body" id="cart-items-container"></div>
+
+      <div class="drawer__footer">
+        <div class="cart-summary-row">
+          <span>Tạm tính (Demo)</span>
+          <strong id="cart-total">0₫</strong>
+        </div>
+        <button type="button" class="btn btn--gold btn--full" id="demo-checkout-btn">Xác nhận đơn hàng (Demo)</button>
+        <p class="demo-note">Chức năng demo trên trình duyệt (localStorage), không xử lý thanh toán thật.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlist-drawer" aria-hidden="true" aria-labelledby="wishlist-drawer-title" role="dialog" aria-modal="true">
+    <div class="drawer__backdrop" data-close-drawer="wishlist-drawer"></div>
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h2 id="wishlist-drawer-title">Sản phẩm yêu thích</h2>
+        <button type="button" class="close-btn" data-close-drawer="wishlist-drawer" aria-label="Đóng danh sách yêu thích">&times;</button>
+      </div>
+      <div class="drawer__body" id="wishlist-items-container"></div>
+    </div>
+  </aside>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal" id="quickview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="modal__backdrop" data-close-modal="quickview-modal"></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <button type="button" class="close-btn modal__close" data-close-modal="quickview-modal" aria-label="Đóng xem nhanh">&times;</button>
+      <div class="quickview-layout" id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal" id="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal__backdrop" data-close-modal="search-modal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="search-modal-title">Tìm kiếm thiết kế LUXORA</h2>
+        <button type="button" class="close-btn" data-close-modal="search-modal" aria-label="Đóng tìm kiếm">&times;</button>
+      </div>
+      <div class="search-modal__body">
+        <label for="modal-search-input" class="sr-only">Nhập từ khóa tìm kiếm</label>
+        <input type="search" id="modal-search-input" class="modal-search-input" placeholder="Ví dụ: Ring, Pearl, Diamond, Bracelet..." autocomplete="off">
+        <div class="search-results-list" id="modal-search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT DEMO MODAL -->
+  <div class="modal" id="account-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="modal__backdrop" data-close-modal="account-modal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="account-modal-title">Tài khoản LUXORA (Demo)</h2>
+        <button type="button" class="close-btn" data-close-modal="account-modal" aria-label="Đóng tài khoản">&times;</button>
+      </div>
+      <form class="account-form" id="account-demo-form">
+        <p class="body-text">Đăng nhập nhanh bản minh họa để lưu tên hiển thị cá nhân hóa trên trình duyệt.</p>
+        <label class="form-field">
+          <span>Họ và tên</span>
+          <input type="text" id="account-name-input" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+        </label>
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" id="account-email-input" placeholder="email@example.com" required>
+        </label>
+        <button type="submit" class="btn btn--gold btn--full">Lưu thông tin (Demo)</button>
+        <p class="newsletter-feedback" id="account-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- POLICY / INFO MODAL -->
+  <div class="modal" id="policy-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+    <div class="modal__backdrop" data-close-modal="policy-modal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="policy-modal-title">Thông tin</h2>
+        <button type="button" class="close-btn" data-close-modal="policy-modal" aria-label="Đóng thông tin">&times;</button>
+      </div>
+      <div class="policy-modal__body" id="policy-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST REGION -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

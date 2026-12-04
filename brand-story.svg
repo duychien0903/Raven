@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#C6A76A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E9E4DA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#E9E4DA"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <rect x="28" y="28" width="744" height="944" stroke="#C6A76A" stroke-opacity="0.3" stroke-width="1"/>
+    <polygon points="400,320 515,450 400,580 285,450" stroke="#C6A76A" stroke-width="3" fill="#C6A76A" fill-opacity="0.1"/>
+  <polygon points="400,360 480,450 400,540 320,450" stroke="#C6A76A" stroke-width="1.2" stroke-opacity="0.6"/>
+  <circle cx="400" cy="450" r="14" fill="#C6A76A"/>
+  <text x="400" y="855" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="4" fill="#171717">ATELIER CRAFT</text>
+  <text x="400" y="898" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="3" fill="#C6A76A">EDITORIAL PLACEHOLDER • 4:5</text>
+</svg>
