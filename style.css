@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LUXORA JEWELRY — Editorial Luxury Stylesheet
+   ♛RAVEN𓅨 JEWELRY — Editorial Luxury Stylesheet
    Palette: Charcoal #171717 | Champagne Gold #C6A76A | Ivory #F8F6F1
    ========================================================================== */
 
@@ -17,7 +17,7 @@
   --color-border-light: rgba(23, 23, 23, 0.1);
   --color-border-dark: rgba(198, 167, 106, 0.28);
 
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, "Segoe UI Historic", "Segoe UI Symbol", serif;
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --container-max: 1280px;
@@ -972,7 +972,7 @@ select {
 }
 
 /* ==========================================================================
-   Why Choose LUXORA
+   Why Choose ♛RAVEN𓅨
    ========================================================================== */
 
 .benefits-grid {
