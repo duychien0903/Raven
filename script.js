@@ -1,5 +1,5 @@
 /**
- * LUXORA JEWELRY — Interactive Storefront Script (ES6+)
+ * ♛RAVEN𓅨 JEWELRY — Interactive Storefront Script (ES6+)
  * Cấu hình nhận đơn hàng & đăng ký bản tin qua Google Sheets + Web3Forms Email.
  */
 
@@ -130,7 +130,7 @@ const GIFT_OCCASIONS = {
   },
   valentine: {
     label: "Gợi ý phù hợp cho Lễ tình nhân:",
-    text: "Golden Heart Necklace hoặc Diamond Classic Ring — lời nhắn dịu dàng được gói ghém trong hộp nhung LUXORA.",
+    text: "Golden Heart Necklace hoặc Diamond Classic Ring — lời nhắn dịu dàng được gói ghém trong hộp nhung ♛RAVEN𓅨.",
     category: "necklaces"
   },
   special: {
@@ -144,7 +144,7 @@ const POLICY_CONTENT = {
   shipping: {
     title: "Chính sách giao hàng (Minh họa)",
     paragraphs: [
-      "LUXORA áp dụng quy trình đóng gói 2 lớp kèm hộp quà nhung và túi giấy sang trọng cho mọi đơn hàng.",
+      "♛RAVEN𓅨 áp dụng quy trình đóng gói 2 lớp kèm hộp quà nhung và túi giấy sang trọng cho mọi đơn hàng.",
       "Đơn hàng demo từ 3.000.000₫ được hỗ trợ miễn phí vận chuyển tiêu chuẩn toàn quốc (thời gian dự kiến 2–4 ngày làm việc)."
     ]
   },
@@ -163,7 +163,7 @@ const POLICY_CONTENT = {
     ]
   },
   social: {
-    title: "Kênh kết nối LUXORA (Demo)",
+    title: "Kênh kết nối ♛RAVEN𓅨 (Demo)",
     paragraphs: [
       "Các liên kết mạng xã hội đang ở chế độ minh họa cho bài tập thiết kế website.",
       "Bạn có thể đăng ký email tại mục Bản tin (Newsletter) để xem thông báo phản hồi tương tác."
@@ -172,9 +172,9 @@ const POLICY_CONTENT = {
 };
 
 const STORAGE_KEYS = {
-  CART: "luxora_demo_cart",
-  WISHLIST: "luxora_demo_wishlist",
-  ACCOUNT: "luxora_demo_account"
+  CART: "raven_demo_cart",
+  WISHLIST: "raven_demo_wishlist",
+  ACCOUNT: "raven_demo_account"
 };
 
 const FREE_SHIPPING_THRESHOLD = 3000000;
@@ -558,7 +558,7 @@ function openQuickView(productId) {
           ${state.wishlist.includes(product.id) ? "Đã lưu trong Yêu thích" : "Lưu vào Yêu thích"}
         </button>
       </div>
-      <p class="demo-note">Dữ liệu sản phẩm minh họa cho giao diện LUXORA JEWELRY.</p>
+      <p class="demo-note">Dữ liệu sản phẩm minh họa cho giao diện ♛RAVEN𓅨 JEWELRY.</p>
     </div>
   `;
 
@@ -661,7 +661,7 @@ async function sendToWeb3Forms(subject, fields) {
     body: JSON.stringify({
       access_key: accessKey,
       subject,
-      from_name: "LUXORA JEWELRY",
+      from_name: "♛RAVEN𓅨 JEWELRY",
       ...fields
     })
   });
@@ -678,7 +678,7 @@ async function dispatchSubmission(sheetsPayload, emailSubject, emailFields) {
   const hasEmail = Boolean(INTEGRATION_CONFIG.web3FormsAccessKey.trim());
 
   if (!hasSheets && !hasEmail) {
-    console.info("[LUXORA Demo Submission]", { sheetsPayload, emailSubject, emailFields });
+    console.info("[♛RAVEN𓅨 Demo Submission]", { sheetsPayload, emailSubject, emailFields });
     return { mode: "demo", channels: [] };
   }
 
@@ -772,9 +772,9 @@ function initNewsletter() {
           recordType: "newsletter",
           timestamp: nowIso,
           email,
-          source: "LUXORA Landing Page Newsletter"
+          source: "♛RAVEN𓅨 Landing Page Newsletter"
         },
-        `[LUXORA] Đăng ký bản tin mới: ${email}`,
+        `[♛RAVEN𓅨] Đăng ký bản tin mới: ${email}`,
         {
           "Loại biểu mẫu": "Đăng ký bản tin (Newsletter)",
           "Email khách hàng": email,
@@ -785,7 +785,7 @@ function initNewsletter() {
       feedback.classList.add("is-success");
       if (result.mode === "live") {
         feedback.textContent = `Cảm ơn ${email} đã đăng ký nhận tin! Dữ liệu đã gửi tới: ${result.channels.join(" & ")}.`;
-        showToast("Đăng ký nhận bản tin LUXORA thành công.");
+        showToast("Đăng ký nhận bản tin ♛RAVEN𓅨 thành công.");
       } else {
         feedback.textContent = `Cảm ơn ${email} đã đăng ký (Chế độ demo — hãy điền URL/Key trong script.js để nhận dữ liệu thật).`;
         showToast("Đã ghi nhận email ở chế độ demo.");
@@ -964,7 +964,7 @@ function initCheckoutForm() {
           shippingFee,
           grandTotal
         },
-        `[LUXORA] Đơn hàng mới ${orderCode} — ${name} (${formatVND(grandTotal)})`,
+        `[♛RAVEN𓅨] Đơn hàng mới ${orderCode} — ${name} (${formatVND(grandTotal)})`,
         {
           "Mã đơn hàng": orderCode,
           "Thời gian": nowDisplay,
