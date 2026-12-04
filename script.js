@@ -1,7 +1,14 @@
 /**
  * LUXORA JEWELRY — Interactive Storefront Script (ES6+)
- * Lưu ý: Giá sản phẩm, đánh giá và giỏ hàng localStorage là dữ liệu demo phục vụ minh họa.
+ * Cấu hình nhận đơn hàng & đăng ký bản tin qua Google Sheets + Web3Forms Email.
  */
+
+const INTEGRATION_CONFIG = {
+  // 1. Dán URL Web App triển khai từ Google Apps Script (xem hướng dẫn trong SETUP-GUIDE.md)
+  googleSheetsWebAppUrl: "",
+  // 2. Dán Access Key lấy miễn phí tại https://web3forms.com để nhận đơn về Gmail/Email
+  web3FormsAccessKey: ""
+};
 
 const PRODUCTS = [
   {
@@ -622,6 +629,77 @@ function openPolicyModal(key) {
 }
 
 /* ==========================================================================
+   External Integrations (Google Sheets & Web3Forms)
+   ========================================================================== */
+
+async function sendToGoogleSheets(payload) {
+  const url = INTEGRATION_CONFIG.googleSheetsWebAppUrl.trim();
+  if (!url) return null;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Google Sheets HTTP ${response.status}`);
+  }
+  return "Google Sheets";
+}
+
+async function sendToWeb3Forms(subject, fields) {
+  const accessKey = INTEGRATION_CONFIG.web3FormsAccessKey.trim();
+  if (!accessKey) return null;
+
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json"
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      subject,
+      from_name: "LUXORA JEWELRY",
+      ...fields
+    })
+  });
+
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Web3Forms error");
+  }
+  return "Email (Web3Forms)";
+}
+
+async function dispatchSubmission(sheetsPayload, emailSubject, emailFields) {
+  const hasSheets = Boolean(INTEGRATION_CONFIG.googleSheetsWebAppUrl.trim());
+  const hasEmail = Boolean(INTEGRATION_CONFIG.web3FormsAccessKey.trim());
+
+  if (!hasSheets && !hasEmail) {
+    console.info("[LUXORA Demo Submission]", { sheetsPayload, emailSubject, emailFields });
+    return { mode: "demo", channels: [] };
+  }
+
+  const tasks = [];
+  if (hasSheets) tasks.push(sendToGoogleSheets(sheetsPayload));
+  if (hasEmail) tasks.push(sendToWeb3Forms(emailSubject, emailFields));
+
+  const results = await Promise.allSettled(tasks);
+  const succeeded = results
+    .filter((r) => r.status === "fulfilled" && r.value)
+    .map((r) => r.value);
+
+  if (succeeded.length === 0) {
+    const firstErr = results.find((r) => r.status === "rejected");
+    throw new Error(firstErr?.reason?.message || "Không thể kết nối máy chủ gửi dữ liệu.");
+  }
+
+  return { mode: "live", channels: succeeded };
+}
+
+/* ==========================================================================
    Navigation, Scroll Reveal & Forms
    ========================================================================== */
 
@@ -666,11 +744,12 @@ function initNewsletter() {
   const form = document.getElementById("newsletter-form");
   const input = document.getElementById("newsletter-email");
   const feedback = document.getElementById("newsletter-feedback");
-  if (!form || !input || !feedback) return;
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  if (!form || !input || !feedback || !submitBtn) return;
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = input.value.trim();
     feedback.className = "newsletter-feedback";
@@ -682,10 +761,248 @@ function initNewsletter() {
       return;
     }
 
-    feedback.textContent = `Cảm ơn ${email} đã đăng ký nhận tin từ LUXORA (Thông báo demo).`;
-    feedback.classList.add("is-success");
-    form.reset();
-    showToast("Đăng ký nhận bản tin LUXORA thành công (Demo).");
+    const originalLabel = submitBtn.textContent;
+    submitBtn.classList.add("is-loading");
+    submitBtn.textContent = "Đang gửi...";
+
+    try {
+      const nowIso = new Date().toLocaleString("vi-VN");
+      const result = await dispatchSubmission(
+        {
+          recordType: "newsletter",
+          timestamp: nowIso,
+          email,
+          source: "LUXORA Landing Page Newsletter"
+        },
+        `[LUXORA] Đăng ký bản tin mới: ${email}`,
+        {
+          "Loại biểu mẫu": "Đăng ký bản tin (Newsletter)",
+          "Email khách hàng": email,
+          "Thời gian": nowIso
+        }
+      );
+
+      feedback.classList.add("is-success");
+      if (result.mode === "live") {
+        feedback.textContent = `Cảm ơn ${email} đã đăng ký nhận tin! Dữ liệu đã gửi tới: ${result.channels.join(" & ")}.`;
+        showToast("Đăng ký nhận bản tin LUXORA thành công.");
+      } else {
+        feedback.textContent = `Cảm ơn ${email} đã đăng ký (Chế độ demo — hãy điền URL/Key trong script.js để nhận dữ liệu thật).`;
+        showToast("Đã ghi nhận email ở chế độ demo.");
+      }
+      form.reset();
+    } catch (err) {
+      feedback.classList.add("is-error");
+      feedback.textContent = `Gửi thất bại: ${err.message}. Vui lòng thử lại sau.`;
+      showToast("Không thể gửi đăng ký bản tin.");
+    } finally {
+      submitBtn.classList.remove("is-loading");
+      submitBtn.textContent = originalLabel;
+    }
+  });
+}
+
+function getCartBreakdown() {
+  let subtotal = 0;
+  const detailedItems = state.cart
+    .map((entry) => {
+      const product = PRODUCTS.find((p) => p.id === entry.id);
+      if (!product) return null;
+      const lineTotal = product.price * entry.qty;
+      subtotal += lineTotal;
+      return {
+        id: product.id,
+        name: product.name,
+        size: entry.size,
+        qty: entry.qty,
+        unitPrice: product.price,
+        lineTotal
+      };
+    })
+    .filter(Boolean);
+
+  const shippingFee = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 35000;
+  return {
+    items: detailedItems,
+    subtotal,
+    shippingFee,
+    grandTotal: subtotal + shippingFee
+  };
+}
+
+function renderCheckoutSummary() {
+  const listEl = document.getElementById("checkout-summary-items");
+  const subtotalEl = document.getElementById("checkout-subtotal");
+  const shippingEl = document.getElementById("checkout-shipping");
+  const grandTotalEl = document.getElementById("checkout-grand-total");
+  if (!listEl || !subtotalEl || !shippingEl || !grandTotalEl) return;
+
+  const { items, subtotal, shippingFee, grandTotal } = getCartBreakdown();
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<p class="body-text" style="margin:0;">Giỏ hàng hiện đang trống.</p>`;
+  } else {
+    listEl.innerHTML = items
+      .map(
+        (item) => `
+        <div class="checkout-summary__item">
+          <div>
+            <strong>${item.name}</strong>
+            <small>${item.size} &times; ${item.qty}</small>
+          </div>
+          <span>${formatVND(item.lineTotal)}</span>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  subtotalEl.textContent = formatVND(subtotal);
+  shippingEl.textContent = shippingFee === 0 ? "Miễn phí" : formatVND(shippingFee);
+  grandTotalEl.textContent = formatVND(grandTotal);
+}
+
+function openCheckoutModal() {
+  if (state.cart.length === 0) {
+    showToast("Giỏ hàng đang trống. Vui lòng chọn sản phẩm trước.");
+    return;
+  }
+
+  renderCheckoutSummary();
+
+  const feedback = document.getElementById("checkout-feedback");
+  if (feedback) {
+    feedback.textContent = "";
+    feedback.className = "newsletter-feedback";
+  }
+
+  const nameInput = document.getElementById("checkout-name");
+  const emailInput = document.getElementById("checkout-email");
+  if (state.account) {
+    if (nameInput && !nameInput.value) nameInput.value = state.account.name || "";
+    if (emailInput && !emailInput.value) emailInput.value = state.account.email || "";
+  }
+
+  closeOverlay("cart-drawer");
+  openOverlay("checkout-modal");
+  setTimeout(() => nameInput?.focus(), 60);
+}
+
+function initCheckoutForm() {
+  const form = document.getElementById("checkout-form");
+  const submitBtn = document.getElementById("checkout-submit-btn");
+  const feedback = document.getElementById("checkout-feedback");
+  if (!form || !submitBtn || !feedback) return;
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneRegex = /^(0|\+84)[0-9]{8,10}$/;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    feedback.className = "newsletter-feedback";
+
+    const { items, subtotal, shippingFee, grandTotal } = getCartBreakdown();
+    if (items.length === 0) {
+      feedback.classList.add("is-error");
+      feedback.textContent = "Giỏ hàng đang trống, không thể gửi đơn.";
+      return;
+    }
+
+    const name = document.getElementById("checkout-name")?.value.trim() || "";
+    const rawPhone = document.getElementById("checkout-phone")?.value.trim() || "";
+    const normalizedPhone = rawPhone.replace(/[\s.-]/g, "");
+    const email = document.getElementById("checkout-email")?.value.trim() || "";
+    const address = document.getElementById("checkout-address")?.value.trim() || "";
+    const note = document.getElementById("checkout-note")?.value.trim() || "";
+    const giftWrap = Boolean(document.getElementById("checkout-gift-wrap")?.checked);
+
+    if (name.length < 2) {
+      feedback.classList.add("is-error");
+      feedback.textContent = "Vui lòng nhập họ và tên đầy đủ.";
+      return;
+    }
+    if (!phoneRegex.test(normalizedPhone)) {
+      feedback.classList.add("is-error");
+      feedback.textContent = "Số điện thoại chưa đúng định dạng Việt Nam (ví dụ: 0901234567).";
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      feedback.classList.add("is-error");
+      feedback.textContent = "Vui lòng nhập địa chỉ email hợp lệ.";
+      return;
+    }
+    if (address.length < 6) {
+      feedback.classList.add("is-error");
+      feedback.textContent = "Vui lòng nhập địa chỉ giao hàng chi tiết.";
+      return;
+    }
+
+    const orderCode = `LX-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const nowDisplay = new Date().toLocaleString("vi-VN");
+    const itemsText = items
+      .map((i) => `${i.qty}x ${i.name} (${i.size}) — ${formatVND(i.lineTotal)}`)
+      .join("\n");
+
+    const originalLabel = submitBtn.textContent;
+    submitBtn.classList.add("is-loading");
+    submitBtn.textContent = "Đang gửi đơn hàng...";
+
+    try {
+      const result = await dispatchSubmission(
+        {
+          recordType: "order",
+          orderCode,
+          timestamp: nowDisplay,
+          customerName: name,
+          phone: normalizedPhone,
+          email,
+          address,
+          giftWrap: giftWrap ? "Có" : "Không",
+          note,
+          itemsText,
+          subtotal,
+          shippingFee,
+          grandTotal
+        },
+        `[LUXORA] Đơn hàng mới ${orderCode} — ${name} (${formatVND(grandTotal)})`,
+        {
+          "Mã đơn hàng": orderCode,
+          "Thời gian": nowDisplay,
+          "Khách hàng": name,
+          "Số điện thoại": normalizedPhone,
+          "Email": email,
+          "Địa chỉ giao hàng": address,
+          "Đóng gói hộp quà": giftWrap ? "Có (Miễn phí)" : "Không",
+          "Ghi chú": note || "Không có",
+          "Chi tiết sản phẩm": itemsText,
+          "Tạm tính": formatVND(subtotal),
+          "Phí vận chuyển": shippingFee === 0 ? "Miễn phí" : formatVND(shippingFee),
+          "Tổng cộng": formatVND(grandTotal)
+        }
+      );
+
+      state.cart = [];
+      saveToStorage(STORAGE_KEYS.CART, state.cart);
+      renderCart();
+      renderCheckoutSummary();
+      form.reset();
+
+      feedback.classList.add("is-success");
+      if (result.mode === "live") {
+        feedback.textContent = `Đặt hàng thành công! Mã đơn ${orderCode} đã được gửi tới: ${result.channels.join(" & ")}.`;
+        showToast(`Đã gửi đơn hàng ${orderCode} thành công.`);
+      } else {
+        feedback.textContent = `Đã ghi nhận đơn ${orderCode} (Chế độ demo — điền URL/Key trong script.js để nhận đơn thật về Google Sheets & Email).`;
+        showToast(`Đơn hàng ${orderCode} đã ghi nhận (Demo).`);
+      }
+    } catch (err) {
+      feedback.classList.add("is-error");
+      feedback.textContent = `Không thể gửi đơn: ${err.message}. Giỏ hàng của bạn vẫn được giữ nguyên.`;
+      showToast("Gửi đơn hàng thất bại, vui lòng thử lại.");
+    } finally {
+      submitBtn.classList.remove("is-loading");
+      submitBtn.textContent = originalLabel;
+    }
   });
 }
 
@@ -862,12 +1179,7 @@ function bindEvents() {
   });
 
   document.getElementById("demo-checkout-btn")?.addEventListener("click", () => {
-    if (state.cart.length === 0) {
-      showToast("Giỏ hàng đang trống. Vui lòng chọn sản phẩm trước.");
-      return;
-    }
-    const total = document.getElementById("cart-total")?.textContent || "0₫";
-    showToast(`Đã ghi nhận đơn hàng demo (${total}). Không thực hiện thanh toán thật.`);
+    openCheckoutModal();
   });
 
   // Wishlist drawer actions
@@ -920,5 +1232,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initNewsletter();
   initAccountDemo();
+  initCheckoutForm();
   bindEvents();
 });
