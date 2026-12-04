@@ -5,7 +5,7 @@
 
 const INTEGRATION_CONFIG = {
   // 1. Dán URL Web App triển khai từ Google Apps Script (xem hướng dẫn trong SETUP-GUIDE.md)
-  googleSheetsWebAppUrl: "",
+  googleSheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbxjNV_Qqd_57S74NyLqOwmWqO8iChwhYEVvBPVozy7iyhlHW-FrWLdK4EnZx_jZrBgc/exec",
   // 2. Dán Access Key lấy miễn phí tại https://web3forms.com để nhận đơn về Gmail/Email
   web3FormsAccessKey: ""
 };
